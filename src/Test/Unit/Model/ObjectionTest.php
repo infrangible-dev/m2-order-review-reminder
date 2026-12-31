@@ -11,10 +11,10 @@ declare(strict_types=1);
 namespace Infrangible\OrderReviewReminder\Test\Unit\Model;
 
 use FeWeDev\Base\Variables;
+use Infrangible\Core\Helper\Url;
 use Infrangible\OrderReviewReminder\Model\Objection;
 use Infrangible\OrderReviewReminder\Model\ResourceModel\Reminder;
 use Magento\Framework\Encryption\EncryptorInterface;
-use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Sales\Model\Order;
 use Magento\Store\Model\Store;
 use PHPUnit\Framework\TestCase;
@@ -28,22 +28,25 @@ class ObjectionTest extends TestCase
      * The signature of the link only fits to its order.
      *
      * @return void
-     * @throws NoSuchEntityException
      */
     public function testSignature(): void
     {
         $encryptor = $this->createStub(EncryptorInterface::class);
         $encryptor->method('hash')->willReturnCallback(static fn (string $data): string => sha1($data));
 
-        $objection = new Objection($encryptor, $this->createStub(Reminder::class), new Variables());
+        $urlHelper = $this->createStub(Url::class);
+        $urlHelper->method('getUrl')->willReturnCallback(
+            static fn (string $route, bool $isSecure, array $parameters): string => (string)$parameters[ 'signature' ]
+        );
+
+        $objection = new Objection($encryptor, $this->createStub(Reminder::class), $urlHelper, new Variables());
 
         $store = $this->createStub(Store::class);
-        $store->method('getUrl')->willReturnCallback(
-            static fn (string $route, array $parameters): string => (string)$parameters[ 'signature' ]
-        );
+        $store->method('isFrontUrlSecure')->willReturn(true);
 
         $order = $this->createStub(Order::class);
         $order->method('getId')->willReturn('12');
+        $order->method('getStoreId')->willReturn('1');
         $order->method('getStore')->willReturn($store);
 
         $signature = $objection->getUrl($order);
