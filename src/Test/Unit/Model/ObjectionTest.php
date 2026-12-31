@@ -14,6 +14,7 @@ use FeWeDev\Base\Variables;
 use Infrangible\OrderReviewReminder\Model\Objection;
 use Infrangible\OrderReviewReminder\Model\ResourceModel\Reminder;
 use Magento\Framework\Encryption\EncryptorInterface;
+use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Sales\Model\Order;
 use Magento\Store\Model\Store;
 use PHPUnit\Framework\TestCase;
@@ -27,6 +28,7 @@ class ObjectionTest extends TestCase
      * The signature of the link only fits to its order.
      *
      * @return void
+     * @throws NoSuchEntityException
      */
     public function testSignature(): void
     {

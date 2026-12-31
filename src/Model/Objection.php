@@ -13,6 +13,7 @@ namespace Infrangible\OrderReviewReminder\Model;
 use FeWeDev\Base\Variables;
 use Infrangible\OrderReviewReminder\Model\ResourceModel\Reminder;
 use Magento\Framework\Encryption\EncryptorInterface;
+use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Sales\Model\Order;
 
 /**
@@ -38,6 +39,7 @@ class Objection
      * @param Order $order
      *
      * @return string
+     * @throws NoSuchEntityException
      */
     public function getUrl(Order $order): string
     {
