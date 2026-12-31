@@ -97,7 +97,12 @@ class Data
      */
     public function getOrderStatuses(int $storeId): array
     {
-        return $this->getValues('general/order_status', $storeId);
+        return array_values(
+            array_filter(
+                $this->storeHelper->getExplodedConfigValues(self::CONFIG_PATH . 'general/order_status', ',', $storeId),
+                static fn (string $value): bool => $value !== ''
+            )
+        );
     }
 
     /**
@@ -163,24 +168,6 @@ class Data
         return trim(
             $this->variables->stringValue(
                 $this->storeHelper->getStoreConfig(self::CONFIG_PATH . $path, '', false, $storeId)
-            )
-        );
-    }
-
-    /**
-     * Returns the selected values of a setting.
-     *
-     * @param string $path
-     * @param int $storeId
-     *
-     * @return string[]
-     */
-    private function getValues(string $path, int $storeId): array
-    {
-        return array_values(
-            array_filter(
-                $this->storeHelper->getExplodedConfigValues(self::CONFIG_PATH . $path, ',', $storeId),
-                static fn (string $value): bool => $value !== ''
             )
         );
     }
