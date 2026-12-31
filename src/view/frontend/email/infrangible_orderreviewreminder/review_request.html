@@ -1,0 +1,37 @@
+<!--
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+-->
+<!--@subject {{trans "How do you like your order %increment_id?" increment_id=$order.increment_id}} @-->
+<!--@vars {
+"var order.increment_id":"Order Number",
+"var request.customer_name":"Customer Name",
+"var request.order_date":"Order Date",
+"var request.objection_url":"Link to End the Mails",
+"var products_html|raw":"Products with Links"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<table>
+    <tr class="email-intro">
+        <td>
+            <p class="greeting">{{trans "Hello %customer_name," customer_name=$request.customer_name}}</p>
+            <p>{{trans "Thank you for your order of %order_date. How do you like the products? Your review helps other customers with their choice." order_date=$request.order_date}}</p>
+        </td>
+    </tr>
+    <tr class="email-information">
+        <td>
+            <p>{{trans "Select a product to write a review:"}}</p>
+            {{var products_html|raw}}
+            <p>
+                <small>{{trans 'You get this mail because you agreed to it with your order. If you want to get no further requests for reviews, <a href="%objection_url">click here</a>.' objection_url=$request.objection_url |raw}}</small>
+            </p>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

@@ -1,0 +1,25 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\OrderReviewReminder\Block\Objection;
+use Magento\Framework\Escaper;
+
+/** @var Objection $block */
+/** @var Escaper $escaper */
+?>
+<form action="<?= $escaper->escapeUrl($block->getUrl('*/*/save')) ?>" method="post">
+    <?= $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="order" value="<?= $escaper->escapeHtmlAttr($block->getParameter('order')) ?>">
+    <input type="hidden" name="signature" value="<?= $escaper->escapeHtmlAttr($block->getParameter('signature')) ?>">
+    <p><?= $escaper->escapeHtml(__('Do you want to get no further requests for reviews by mail?')) ?></p>
+    <button type="submit" class="action primary"><span><?=
+        $escaper->escapeHtml(__('Send me no further requests'))
+    ?></span></button>
+</form>

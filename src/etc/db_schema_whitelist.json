@@ -1,0 +1,25 @@
+{
+    "infrangible_order_review_reminder": {
+        "column": {
+            "reminder_id": true,
+            "order_id": true,
+            "sent_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "INFRANGIBLE_ORDER_REVIEW_REMINDER_ORDER_ID": true,
+            "INFRANGIBLE_ORDER_REVIEW_REMINDER_ORDER_ID_SALES_ORDER_ENTITY_ID": true
+        }
+    },
+    "infrangible_order_review_reminder_objection": {
+        "column": {
+            "objection_id": true,
+            "email": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "INFRANGIBLE_ORDER_REVIEW_REMINDER_OBJECTION_EMAIL": true
+        }
+    }
+}
