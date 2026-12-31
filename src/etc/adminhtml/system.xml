@@ -28,7 +28,7 @@
                 <field id="agreement" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Agreement</label>
                     <comment>Only customers who selected this optional agreement in the checkout get a mail.</comment>
-                    <source_model>Infrangible\OrderReviewReminder\Model\Config\Source\Agreement</source_model>
+                    <source_model>Infrangible\Core\Model\Config\Source\Agreement</source_model>
                     <depends>
                         <field id="enabled">1</field>
                     </depends>

@@ -30,7 +30,7 @@
         "ext-mbstring": "*",
         "fewedev/base": "~2.4.3",
         "infrangible/m2-checkout-agreement": "~1.0.0",
-        "infrangible/m2-core": "~5.0.12",
+        "infrangible/m2-core": "~5.0.14",
         "infrangible/m2-foundation": "~3.0.3",
         "infrangible/m2-simple-mail": "~2.0.0",
         "infrangible/m2-task": "~3.0.0",
