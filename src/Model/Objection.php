@@ -11,9 +11,9 @@ declare(strict_types=1);
 namespace Infrangible\OrderReviewReminder\Model;
 
 use FeWeDev\Base\Variables;
+use Infrangible\Core\Helper\Url;
 use Infrangible\OrderReviewReminder\Model\ResourceModel\Reminder;
 use Magento\Framework\Encryption\EncryptorInterface;
-use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Sales\Model\Order;
 
 /**
@@ -24,11 +24,13 @@ class Objection
     /**
      * @param EncryptorInterface $encryptor
      * @param Reminder $reminderResource
+     * @param Url $urlHelper
      * @param Variables $variables
      */
     public function __construct(
         protected EncryptorInterface $encryptor,
         protected Reminder $reminderResource,
+        protected Url $urlHelper,
         protected Variables $variables
     ) {
     }
@@ -39,15 +41,17 @@ class Objection
      * @param Order $order
      *
      * @return string
-     * @throws NoSuchEntityException
      */
     public function getUrl(Order $order): string
     {
         $orderId = $this->variables->intValue($order->getId());
 
-        return $order->getStore()->getUrl(
+        // the store would return a link to the admin if the mails are sent from the console
+        return $this->urlHelper->getUrl(
             'infrangible_orderreviewreminder/objection/index',
-            ['order' => $orderId, 'signature' => $this->getSignature($orderId)]
+            $order->getStore()->isFrontUrlSecure(),
+            ['order' => $orderId, 'signature' => $this->getSignature($orderId), '_nosid' => true],
+            $this->variables->intValue($order->getStoreId())
         );
     }
 
