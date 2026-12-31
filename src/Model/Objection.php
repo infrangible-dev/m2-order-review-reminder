@@ -50,7 +50,7 @@ class Objection
         return $this->urlHelper->getUrl(
             'infrangible_orderreviewreminder/objection/index',
             $order->getStore()->isFrontUrlSecure(),
-            ['order' => $orderId, 'signature' => $this->getSignature($orderId), '_nosid' => true],
+            ['order' => $orderId, 'signature' => $this->getSignature($orderId)],
             $this->variables->intValue($order->getStoreId())
         );
     }
