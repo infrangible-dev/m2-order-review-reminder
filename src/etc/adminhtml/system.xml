@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="infrangible_orderreviewreminder" translate="label" type="text" sortOrder="725" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Review Requests</label>
+            <tab>infrangible</tab>
+            <resource>Infrangible_OrderReviewReminder::config_infrangible_orderreviewreminder</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="orders_from" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Orders From</label>
+                    <comment>Date as year-month-day, for example 2026-01-31. Older orders get no mails. If empty, the current day is used.</comment>
+                    <backend_model>Infrangible\OrderReviewReminder\Model\Config\Backend\OrdersFrom</backend_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="agreement" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Agreement</label>
+                    <comment>Only customers who selected this optional agreement in the checkout get a mail.</comment>
+                    <source_model>Infrangible\OrderReviewReminder\Model\Config\Source\Agreement</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="order_status" translate="label comment" type="multiselect" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Order Status</label>
+                    <comment>Canceled and closed orders and orders on hold get no mails, whatever is selected.</comment>
+                    <source_model>Infrangible\Core\Model\Config\Source\Order\Statuses</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="days" translate="label comment" type="text" sortOrder="45" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Send After (Days)</label>
+                    <comment>Days after the last shipment, or after the order if nothing was shipped.</comment>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="sender" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="template" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Email Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+        <section id="task_order_review_reminder" translate="label" type="text" sortOrder="725" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Review Requests</label>
+            <tab>tasks</tab>
+            <resource>Infrangible_OrderReviewReminder::config_infrangible_orderreviewreminder</resource>
+            <group id="execution" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Execution</label>
+                <field id="cron_expression" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Cron Expression</label>
+                    <backend_model>Infrangible\OrderReviewReminder\Task\Cron\Execution\ReviewReminder</backend_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
