@@ -2,7 +2,7 @@
     "name": "infrangible/m2-order-review-reminder",
     "description": "Asks customers by mail for reviews of their ordered products, some days after the shipment and only with their consent.",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "MIT",
     "keywords": [
         "Magento",

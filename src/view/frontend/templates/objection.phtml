@@ -19,7 +19,7 @@ use Magento\Framework\Escaper;
     <input type="hidden" name="order" value="<?= $escaper->escapeHtmlAttr($block->getParameter('order')) ?>">
     <input type="hidden" name="signature" value="<?= $escaper->escapeHtmlAttr($block->getParameter('signature')) ?>">
     <p><?= $escaper->escapeHtml(__('Do you want to get no further requests for reviews by mail?')) ?></p>
-    <button type="submit" class="action primary"><span><?=
+    <button type="submit" class="action primary btn btn-primary"><span><?=
         $escaper->escapeHtml(__('Send me no further requests'))
     ?></span></button>
 </form>

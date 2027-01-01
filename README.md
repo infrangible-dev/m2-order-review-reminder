@@ -61,6 +61,8 @@ bin/magento task:order_review_reminder --console --test
 - Magento Open Source or Adobe Commerce 2.4.6 or newer
 - PHP 8.1 or newer
 
+The module works with Luma and with the Hyvä theme.
+
 ## Installation
 
 ```bash
